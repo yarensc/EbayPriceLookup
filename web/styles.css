@@ -1,0 +1,235 @@
+html { background: #1c1915; }
+
+:root {
+  color-scheme: dark;
+  --ink: #1c1915;
+  --paper: #f6f1e8;
+  --muted: #6d645b;
+  --line: #ddd4c6;
+  --green: #1f4d3a;
+  --green-pressed: #173c2d;
+  --price: #8d2e1b;
+  --sold: #6d645b;
+  --bg: #1c1915;
+  --panel: #2a251f;
+  --focus: #e2b15a;
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 40rem;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--paper);
+  padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(1.5rem + env(safe-area-inset-bottom));
+}
+
+h1, h2, p { margin: 0; }
+
+.top { margin-bottom: 1rem; }
+
+h1 {
+  font-family: Georgia, "Iowan Old Style", Palatino, serif;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.eyebrow {
+  color: #c8bfb2;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+label, .price-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 650;
+  margin-bottom: 0.35rem;
+}
+
+.hint, .code, .flag {
+  color: #c8bfb2;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+form { display: grid; gap: 0.75rem; }
+
+input {
+  width: 100%;
+  border: 1px solid #8a8176;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+  padding: 0.85rem 0.9rem;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  background: var(--green);
+  color: #f6f1e8;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.55; cursor: wait; }
+button.secondary { background: #3d3832; }
+button.text {
+  background: transparent;
+  color: #c8bfb2;
+  min-height: 2.5rem;
+}
+button:focus-visible, input:focus-visible, a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+#setup, .scanner, .history { margin-bottom: 1.25rem; }
+
+#camera-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #000;
+  min-height: 12rem;
+  margin-bottom: 0.8rem;
+}
+
+#camera-wrap.camera-off { display: none; }
+
+#camera {
+  display: block;
+  width: 100%;
+  height: 32vh;
+  min-height: 12rem;
+  object-fit: cover;
+}
+
+.reticle {
+  position: absolute;
+  inset: 18% 10%;
+  border: 2px solid rgba(246, 241, 232, 0.92);
+  border-radius: 10px;
+  box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+.manual-row, .actions, .tools {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.manual-row input { flex: 1; }
+.manual-row button, .actions button { flex: 1; }
+
+.message {
+  min-height: 1.3rem;
+  color: #f0c7a2;
+}
+
+.card {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.card .hint, .card .code { color: var(--muted); }
+
+.book-row {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+#cover {
+  width: 4.5rem;
+  height: 6.6rem;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #e6dfd3;
+}
+
+#book-title {
+  font-family: Georgia, "Iowan Old Style", Palatino, serif;
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+#book-author { margin-top: 0.25rem; }
+
+.price-block { padding-top: 0.85rem; border-top: 1px solid var(--line); }
+.price-block + .price-block { margin-top: 0.85rem; }
+
+.price {
+  font-family: Georgia, "Iowan Old Style", Palatino, serif;
+  font-size: clamp(2.4rem, 10vw, 3.4rem);
+  line-height: 1;
+  color: var(--price);
+  font-variant-numeric: tabular-nums;
+  margin: 0.15rem 0 0.35rem;
+}
+
+.price.missing { color: var(--ink); font-size: 1.6rem; }
+
+.sold-value {
+  font-size: 1.25rem;
+  color: var(--sold);
+  margin-top: 0.2rem;
+}
+
+#listing-link {
+  display: inline-block;
+  margin-top: 0.45rem;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.actions { margin-top: 1rem; }
+
+.history h2 {
+  font-size: 1rem;
+  margin-bottom: 0.55rem;
+}
+
+#recent-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+#recent-list button {
+  width: 100%;
+  background: var(--panel);
+  text-align: left;
+  display: grid;
+  gap: 0.15rem;
+}
+
+#recent-list strong { font-size: 1rem; }
+#recent-list span { color: #c8bfb2; font-weight: 500; font-size: 0.9rem; }
+
+.flag { margin-bottom: 0.7rem; }
+
+@media (min-width: 720px) {
+  body { padding-top: 2rem; }
+  #camera { height: 22rem; }
+}

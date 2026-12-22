@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1c1915">
+  <meta name="robots" content="noindex">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Book Lookup</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <p class="eyebrow">Used books on eBay</p>
+    <h1>Book Lookup</h1>
+  </header>
+
+  <section id="setup">
+    <form id="setup-form">
+      <label for="secret">Shared secret</label>
+      <p class="hint">This is the secret from the server, not an eBay password.</p>
+      <input id="secret" name="secret" type="password" autocomplete="current-password" required>
+      <button type="submit">Continue</button>
+      <p id="setup-error" class="message" hidden></p>
+    </form>
+  </section>
+
+  <main id="workspace" hidden>
+    <section class="scanner" aria-label="Barcode scanner">
+      <div id="camera-wrap">
+        <video id="camera" playsinline autoplay muted></video>
+        <div class="reticle" id="reticle" aria-hidden="true"></div>
+      </div>
+      <p id="camera-note" class="hint" hidden></p>
+      <form id="manual">
+        <label for="code">ISBN or barcode</label>
+        <div class="manual-row">
+          <input id="code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="978…">
+          <button type="submit">Look up</button>
+        </div>
+      </form>
+      <p id="status" class="message" role="status"></p>
+    </section>
+
+    <section id="result" class="card" hidden>
+      <p id="cache-flag" class="flag" hidden></p>
+      <div class="book-row">
+        <img id="cover" alt="" hidden>
+        <div>
+          <h2 id="book-title"></h2>
+          <p id="book-author"></p>
+          <p id="book-code" class="code"></p>
+          <p id="looked-up" class="hint"></p>
+        </div>
+      </div>
+      <div class="price-block">
+        <p class="price-label">Highest list price</p>
+        <p id="list-price" class="price"></p>
+        <p id="list-meta" class="hint"></p>
+        <a id="listing-link" href="" hidden>Open listing</a>
+      </div>
+      <div class="price-block sold">
+        <p class="price-label">Highest recent sold price</p>
+        <p id="sold-price" class="sold-value">Not looked up yet</p>
+      </div>
+      <div class="actions">
+        <button id="refresh" type="button">Refresh price</button>
+        <button id="scan-next" type="button" class="secondary">Scan next</button>
+      </div>
+    </section>
+
+    <section class="history" aria-label="Recent scans">
+      <h2>Recent scans</h2>
+      <ul id="recent-list"></ul>
+    </section>
+
+    <footer class="tools">
+      <button id="install" type="button" hidden>Add to Home screen</button>
+      <button id="forget" type="button" class="text">Change secret</button>
+    </footer>
+  </main>
+
+  <canvas id="frame" hidden></canvas>
+  <script src="/vendor/zxing.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
